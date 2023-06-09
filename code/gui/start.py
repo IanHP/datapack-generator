@@ -6,6 +6,7 @@ from gui.gen.place_widgets import *
 from gui.gen.destroy import *
 from gui.gen.save_data import *
 from gui.end import *
+from gen.start import *
 
 
 
@@ -36,8 +37,8 @@ def next_page(WINDOW, widget_list):
     #reset this page
     destroy(widget_list)
 
-    #setup next page
-    end_gui(WINDOW)
+    #Generate the datapack
+    start_gen(WINDOW)
 
 ## LIST OF FUNCTIONS USED IN THIS GUI ##
 
