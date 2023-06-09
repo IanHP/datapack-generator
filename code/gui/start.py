@@ -38,7 +38,7 @@ def next_page(WINDOW, widget_list):
     destroy(widget_list)
 
     #Generate the datapack
-    start_gen(WINDOW)
+    start_gen(WINDOW, data)
 
 ## LIST OF FUNCTIONS USED IN THIS GUI ##
 
@@ -64,6 +64,14 @@ def gui_start(WINDOW,gr_list):
     )
     widget_list.append([{"widget":title,"columnspan":10,"rowspan":1}])
 
+    #name of datapack
+    name_label = ttk.Label(WINDOW, anchor=tk.E, #creates text
+                text=f"DP Name (no _dp): ")
+
+    name_input = ttk.Entry(WINDOW, textvariable = "test") #creates input field
+    name_input.insert(0,"test")
+    widget_list.append([{"widget":name_label,"name":"DP Name","columnspan":1,"rowspan":1},
+                        {"widget":name_input,"name":"DP Name","columnspan":1,"rowspan":1}])  
 
     #gamerule list
     for key,value in gr_list.items():
@@ -71,7 +79,6 @@ def gui_start(WINDOW,gr_list):
         
         if isinstance(value,int):
             check_var = tk.IntVar(WINDOW, value=value) #sets up the button var
-            check_var.set(value)
             var1[key] = check_var
             
             gr_button = ttk.Checkbutton(WINDOW, text=key, #creates widget

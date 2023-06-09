@@ -5,7 +5,7 @@ from gui.gen.destroy import *
 import os 
 import shutil
 
-def start_gen(WINDOW):
+def start_gen(WINDOW, data):
     """Creates a datapack, and has the correct scenes in place
     """
 
@@ -14,15 +14,15 @@ def start_gen(WINDOW):
 
     #source and destination folder
     source_folder = "dp_template\\"
-    destination_folder = "dp_copy\\"
+    input(data)
+    destination_folder = data['DP Name'] + "\\"
 
     #copy datapack over
-    if os.path.exists(destination_folder):
-        shutil.rmtree(destination_folder)
+    #if os.path.exists(destination_folder):
+    #    shutil.rmtree(destination_folder)
     shutil.copytree(source_folder, destination_folder)
 
-    #change name
-    os.rename(destination_folder, "test_dp\\")
+    #create the folders
 
 
 
