@@ -10,12 +10,12 @@ def end_gui(WINDOW):
     #title text
     end_text = ttk.Label(WINDOW, text="Datapack Generated!",
                          font=("Helvetica","16"))
-    widget_list.append([{"widget":end_text,"columnspan":1,"rowspan":1}])
+    widget_list.append([{"widget":end_text}])
 
     #close button
     close_button = ttk.Button(WINDOW, text="Exit",
                               command=WINDOW.destroy)
-    widget_list.append([{"widget":close_button,"columnspan":1,"rowspan":1}])
+    widget_list.append([{"widget":close_button}])
 
 
 

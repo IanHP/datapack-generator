@@ -36,10 +36,15 @@ def place_widgets(WINDOW, widget_list):
     #places widgets
     for row_index,row in enumerate(widget_list):
         for column_index,widget in enumerate(row):
-            widget["widget"].grid(column=column_index, row=row_index, sticky=tk.W, pady=2, rowspan=widget["rowspan"], columnspan=widget["columnspan"])
+            rowspan = 1
+            columnspan = 1
+            if "rowspan" in widget.keys():
+                rowspan = widget["rowspan"]
+            if "columnspan" in widget.keys():
+                columnspan =  widget["columnspan"]
+
+            widget["widget"].grid(column=column_index, row=row_index, sticky=tk.W, pady=2, rowspan=rowspan, columnspan=columnspan)
     
-
-
 
     #makes it kinda swoopy
     col_count, row_count = WINDOW.grid_size()
