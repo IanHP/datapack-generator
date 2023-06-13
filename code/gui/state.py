@@ -39,9 +39,15 @@ def gui_state(WINDOW, data):
     )
     widget_list.append([{"widget":title,"columnspan":5}])
 
-    #label
-    label = ttk.Label(WINDOW, anchor=tk.E, text="Not yet setup")
-    widget_list.append([{"widget":label}])
+    #number of states
+    name_label = ttk.Label(WINDOW, anchor=tk.E, #creates text
+                            text=f"Number of States: ")
+    
+    name_input = ttk.Entry(WINDOW, textvariable = tk.StringVar(WINDOW))
+    name_input.delete(0, tk.END)
+    name_input.insert(0,"15")
+    widget_list.append([{"widget":name_label},
+                        {"widget":name_input,"name":"state_num"}])  
 
     #arrows
     back_button = ttk.Button(

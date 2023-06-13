@@ -7,7 +7,15 @@ def make_load(data, pages):
     ind = "\\data\\minecraft\\functions\\load.mcfunction"
     pages[ind] = []
 
-    pages[ind].append("scoreboard objectives add Rand dummy\nscoreboard objectives add Join dummy\n\n\n\n##EVERY GAMERULE (almost) MAKE SURE TO EDIT TO NEEDS")
+    pages[ind].append("scoreboard objectives add Rand dummy\nscoreboard objectives add Join dummy")
+    
+    if data["state_item"] == "Include Items" or data["state_item"] == "Include Both":
+        pages[ind].append("\nscoreboard objectives add Main dummy")
+
+    pages[ind].append("\nscoreboard objectives add Carrot used:carrot_on_a_stick\nscoreboard objectives add Villager custom:talked_to_villager\nscoreboard objectives add Snowball used:snowball\nscoreboard objectives add Sneak custom:sneak_time")
+
+                      
+    pages[ind].append("\n\n\n##EVERY GAMERULE (almost) MAKE SURE TO EDIT TO NEEDS")
 
     if len(data["doImmediateRespawn"]) > 0:
         pages[ind].append("gamerule announceAdvancements true")

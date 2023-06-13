@@ -59,7 +59,6 @@ def gui_start(WINDOW, data):
     name_label = ttk.Label(WINDOW, anchor=tk.E, #creates text
                 text=f"DP Name (no _dp): ")
     
-    #name of DP
     name_input = ttk.Entry(WINDOW, textvariable = tk.StringVar(WINDOW))
     name_input.delete(0, tk.END)
     name_input.insert(0,"comm")

@@ -16,7 +16,8 @@ Idk I havent made it yet lol
   - Adds an end file
   - Creates and initilizes necessary scoreboards
 4. Adding items automatically
-  - Determine item type: given items, locked hotbar items, 1 item at a time, more?
+  - Determine item type: unlocked items (can be given or summoned as items), and locked hotbar items (maybe have the GUI theory? = detect input, run code, create output)
+    - Have locked hotbar connected to states (if states are enabled)
   - Allow for templates of each item type (empty, snowball, blackhole, ect.)
   - Creates give, dur, and other files necessary
   - Auto sets up scoreboards
