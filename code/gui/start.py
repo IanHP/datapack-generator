@@ -21,7 +21,6 @@ def next_page(WINDOW, widget_list, data):
     destroy(widget_list)
 
     #setup next page
-    print(data["state_item"])
     if data["state_item"] == "Include Items" or data["state_item"] == "Include Both":
         gui_item(WINDOW, data)
     elif data["state_item"] == "Include States":
@@ -139,10 +138,16 @@ def gui_start(WINDOW, data):
     widget_list.append([{"widget":line,"columnspan":50}])   
 
     #if there should be states, items or both
+    name = ttk.Label(
+        WINDOW,
+        anchor=tk.E,
+        text="States and Items: "
+    )
+
     combo = ttk.Combobox(textvariable=tk.StringVar(WINDOW))
     combo['values'] = ("Include States","Include Items","Include Both","Include None")
     combo.current(2)
-    widget_list.append([{"widget":combo,"name":"state_item"}])
+    widget_list.append([{"widget":name},{"widget":combo,"name":"state_item"}])
 
     #generate forward / backward buttons
     back_button = ttk.Button(
