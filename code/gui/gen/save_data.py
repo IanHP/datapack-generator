@@ -10,5 +10,6 @@ def save_data(widget_list, data):
                     data[widget["name"]] = widget["widget"].state()
                 elif isinstance(widget["widget"], ttk.Entry):
                     data[widget["name"]] = widget["widget"].get()
-    
+                elif isinstance(widget["widget"], ttk.Radiobutton):
+                    data[widget["name"]] = widget["button_var"].get()
     return data

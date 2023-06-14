@@ -7,7 +7,10 @@ import shutil
 
 from gen.make_load import *
 from gen.make_file import *
-from gen.setup_states import *
+from gen.make_main import *
+from gen.states.setup_states import *
+from gen.item.unlocked.setup_item_unlocked import *
+
 
 def start_gen(WINDOW, data):
     """Creates a datapack, and has the correct scenes in place
@@ -32,12 +35,18 @@ def start_gen(WINDOW, data):
     #create the files
     pages = {}
     
-    #create load
+    ##THE MAIN FILES
     pages = make_load(data, pages)
+    pages = make_main(data, pages)
 
+    ##OTHER FILES
     #if state enabled, load in states
-    if data["state_item"] == "Include Items" or data["state_item"] == "Include Both":
+    if data["state_item"] == "Include States" or data["state_item"] == "Include Both":
         pages = setup_states(data, pages)
+
+    #if item enabled, load in states
+    if (data["state_item"] == "Include Items" or data["state_item"] == "Include Both") and data["item_lock"] == 'Unlocked Items':
+        pages = setup_item_unlocked(data, pages)
 
 
     #print the files

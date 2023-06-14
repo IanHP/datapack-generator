@@ -4,7 +4,7 @@
 def make_load(data, pages):
     """Creates a list of strings that will become load.mcfunction
     """
-    ind = "\\data\\minecraft\\functions\\load.mcfunction"
+    ind = "data\\minecraft\\functions\\load.mcfunction"
     pages[ind] = []
 
     pages[ind].append("scoreboard objectives add Rand dummy\nscoreboard objectives add Join dummy")
