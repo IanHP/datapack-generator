@@ -20,13 +20,9 @@ def setup_item_unlocked(data, pages):
         pages[state_dir] = it_give(item_ind, give_bool)
     
     ##Setup it_dur folder
-
     for item_ind in range(1,item_num+1):
         state_dir = f"data\\main\\functions\\it_dur\\{item_ind}.mcfunction"
         pages[state_dir] = it_dur(item_ind)
-
-    ##add to main
-
 
 
     return pages

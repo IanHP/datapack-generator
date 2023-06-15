@@ -4,6 +4,8 @@ def it_dur(num):
 
     lst = []
     lst.append("#code that runs as you hold")
-    lst.append("\n\n\n#code that runs when you use") 
+    lst.append("execute as @a[nbt={SelectedItem:{tag:{itm:" + str(num) + "}}}] at @s")
+
+    lst.append("\n\n\n#code that runs after hold") 
     
     return lst

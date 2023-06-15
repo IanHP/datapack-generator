@@ -10,6 +10,7 @@ from gen.make_file import *
 from gen.make_main import *
 from gen.states.setup_states import *
 from gen.item.unlocked.setup_item_unlocked import *
+from gen.item.locked.setup_item_locked import *
 
 
 def start_gen(WINDOW, data):
@@ -47,6 +48,9 @@ def start_gen(WINDOW, data):
     #if item enabled, load in states
     if (data["state_item"] == "Include Items" or data["state_item"] == "Include Both") and data["item_lock"] == 'Unlocked Items':
         pages = setup_item_unlocked(data, pages)
+
+    if (data["state_item"] == "Include Items" or data["state_item"] == "Include Both") and data["item_lock"] == 'Locked Items':
+        pages = setup_item_locked(data, pages)
 
 
     #print the files

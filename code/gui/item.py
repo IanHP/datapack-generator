@@ -102,7 +102,7 @@ def gui_item(WINDOW, data):
     
     name_input = ttk.Entry(WINDOW, textvariable = tk.StringVar(WINDOW))
     name_input.delete(0, tk.END)
-    name_input.insert(0,"15")
+    name_input.insert(0,"9")
     widget_list.append([{"widget":name_label},
                         {"widget":name_input,"name":"item_num"}])  
     
