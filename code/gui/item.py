@@ -8,6 +8,7 @@ from gui.gen.destroy import *
 
 from gui.state import *
 from gen.start import *
+from gui.each_item import *
 
 def next_page(WINDOW, widget_list, data):
 
@@ -17,12 +18,14 @@ def next_page(WINDOW, widget_list, data):
     #reset this page
     destroy(widget_list)
 
-   #setup next page
+    #setup next page
+    item_num, item_bool = determine_item(data)
+    gui_each_item(WINDOW, data, item_num)
 
-    if data["state_item"] == "Include Both":
+    """if data["state_item"] == "Include Both":
         gui_state(WINDOW, data)
     else:
-        start_gen(WINDOW, data)
+        start_gen(WINDOW, data)"""
 
 def item_type_toggle(WINDOW, widget_list, data):
 
