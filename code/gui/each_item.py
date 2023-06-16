@@ -6,7 +6,6 @@ from gui.gen.destroy import *
 from gui.gen.save_data import * 
 from gui.gen.place_widgets import *
 
-from gui.state import *
 from gen.start import *
 
 
@@ -31,7 +30,7 @@ def next_page(WINDOW, widget_list, data):
     #save all of the data
     this_item = save_data(widget_list, {})
     data["item_list"].append(this_item)
-    print(data["item_list"])
+    #print(data["item_list"])
 
     #reset this page
     destroy(widget_list)
@@ -41,10 +40,7 @@ def next_page(WINDOW, widget_list, data):
     if item_bool:
         gui_each_item(WINDOW, data, item_num)
     else:
-        if data["state_item"] == "Include Both":
-            gui_state(WINDOW, data)
-        else:
-            start_gen(WINDOW, data)
+        start_gen(WINDOW, data)
     
 
 
@@ -72,6 +68,16 @@ def gui_each_item(WINDOW, data, item_num):
     name_input.insert(0,"air")
     widget_list.append([{"widget":name_label},
                         {"widget":name_input,"name":"item_type"}])  
+    
+    #which state is it connected to
+    if data["state_item"] == "Include Both" or data["state_item"] == "Include States":  
+        name_label = ttk.Label(WINDOW, text=f"State linked: ")
+    
+        name_input = ttk.Entry(WINDOW, textvariable = tk.StringVar(WINDOW))
+        name_input.delete(0, tk.END)
+        name_input.insert(0,"0")
+        widget_list.append([{"widget":name_label},
+                            {"widget":name_input,"name":"state_link"}])  
 
     #arrows
     back_button = ttk.Button(

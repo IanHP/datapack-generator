@@ -6,6 +6,7 @@ from gui.gen.place_widgets import *
 from gui.gen.save_data import *
 from gui.gen.destroy import *
 
+from gui.item import *
 from gen.start import *
 
 def next_page(WINDOW, widget_list, data):
@@ -17,7 +18,10 @@ def next_page(WINDOW, widget_list, data):
     destroy(widget_list)
 
     #Generate the datapack (SHOULD BE IN LAST)
-    start_gen(WINDOW, data)
+    if data["state_item"] == "Include Both":
+        gui_item(WINDOW, data)
+    else:
+        start_gen(WINDOW, data)
 
 
 

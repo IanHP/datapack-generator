@@ -17,8 +17,8 @@ def setup_item_locked(data, pages):
     #setup it_disp
     for item_ind in range(1, item_num+1):
         item_dir = f"data\\main\\functions\\it_disp\\{item_ind}.mcfunction"
-        item_type = data["item_list"][item_ind-1]["item_type"]
-        pages[item_dir] = it_disp(item_ind, item_type)  
+        item_data = data["item_list"][item_ind-1]
+        pages[item_dir] = it_disp(item_ind, item_data)  
 
 
     #setup it_dur

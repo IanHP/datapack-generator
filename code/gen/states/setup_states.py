@@ -28,7 +28,7 @@ def setup_states(data, pages):
     ##st_start folder
     for state_ind in range(1, state_num+1):
         state_dir = f"data\\main\\functions\\st_start\\{state_ind}.mcfunction"
-        pages[state_dir] = st_start(state_ind)
+        pages[state_dir] = st_start(state_ind, data)
 
     ##st_dur folder
     for state_ind in range(1, state_num+1):

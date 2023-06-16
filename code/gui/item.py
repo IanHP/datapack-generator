@@ -6,7 +6,6 @@ from gui.gen.place_widgets import *
 from gui.gen.save_data import *
 from gui.gen.destroy import *
 
-from gui.state import *
 from gen.start import *
 from gui.each_item import *
 

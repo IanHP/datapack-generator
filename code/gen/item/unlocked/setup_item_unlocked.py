@@ -16,9 +16,9 @@ def setup_item_unlocked(data, pages):
     ##Setup it_give folder
     for item_ind in range(1,item_num+1):
         state_dir = f"data\\main\\functions\\it_give\\{item_ind}.mcfunction"
-        item_type = data["item_list"][item_ind-1]["item_type"]
+        item_data = data["item_list"][item_ind-1]
         give_bool = data["unlock_item_type"] == "Give Items"
-        pages[state_dir] = it_give(item_ind, give_bool, item_type)
+        pages[state_dir] = it_give(item_ind, give_bool, item_data)
     
     ##Setup it_dur folder
     for item_ind in range(1,item_num+1):

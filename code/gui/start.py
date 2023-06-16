@@ -21,10 +21,10 @@ def next_page(WINDOW, widget_list, data):
     destroy(widget_list)
 
     #setup next page
-    if data["state_item"] == "Include Items" or data["state_item"] == "Include Both":
-        gui_item(WINDOW, data)
-    elif data["state_item"] == "Include States":
+    if data["state_item"] == "Include States" or data["state_item"] == "Include Both":
         gui_state(WINDOW, data)
+    elif data["state_item"] == "Include Items":
+        gui_item(WINDOW, data)
     else:
         start_gen(WINDOW, data)
 
