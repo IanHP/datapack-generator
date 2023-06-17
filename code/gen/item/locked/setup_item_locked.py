@@ -29,6 +29,8 @@ def setup_item_locked(data, pages):
     #setup it_give
     for item_ind in range(1, item_num+1):
         item_dir = f"data\\main\\functions\\it_give\\{item_ind}.mcfunction"
+        
+
         pages[item_dir] = it_give(item_ind) 
 
     return pages

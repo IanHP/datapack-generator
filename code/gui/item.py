@@ -45,6 +45,8 @@ def gui_item(WINDOW, data):
     """
     widget_list = []
 
+    rp_bool = len(data["resource_pack"]) > 0
+
     if "item_lock" not in data.keys():
         data["item_lock"] = 'Unlocked Items'
 

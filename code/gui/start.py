@@ -149,6 +149,14 @@ def gui_start(WINDOW, data):
     combo.current(2)
     widget_list.append([{"widget":name},{"widget":combo,"name":"state_item"}])
 
+    #resource pack
+    check_var = tk.IntVar(WINDOW, value="1") #sets up the button var
+    var1[key] = check_var
+    
+    gr_button = ttk.Checkbutton(WINDOW, text="Resource Pack", #creates widget
+                            variable=check_var) 
+    widget_list.append([{"widget":gr_button,"name":"resource_pack"}])
+
     #generate forward / backward buttons
     back_button = ttk.Button(
         WINDOW,

@@ -43,6 +43,7 @@ def next_page(WINDOW, widget_list, data):
         start_gen(WINDOW, data)
     
 
+var1 = {}
 
 def gui_each_item(WINDOW, data, item_num):
     """Allows for setup of each item for the DP
@@ -78,7 +79,15 @@ def gui_each_item(WINDOW, data, item_num):
         name_input.insert(0,"0")
         widget_list.append([{"widget":name_label},
                             {"widget":name_input,"name":"state_link"}])  
-
+    
+    #resource pack
+    check_var = tk.IntVar(WINDOW, value="1") #sets up the button var
+    var1["test"] = check_var
+    
+    gr_button = ttk.Checkbutton(WINDOW, text="Custom Texture", #creates widget
+                            variable=check_var) 
+    widget_list.append([{"widget":gr_button,"name":"custom_texture"}]) 
+    
     #arrows
     back_button = ttk.Button(
         WINDOW,

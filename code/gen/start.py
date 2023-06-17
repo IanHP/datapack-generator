@@ -11,7 +11,7 @@ from gen.make_main import *
 from gen.states.setup_states import *
 from gen.item.unlocked.setup_item_unlocked import *
 from gen.item.locked.setup_item_locked import *
-
+from rp_gen.start import *
 
 def start_gen(WINDOW, data):
     """Creates a datapack, and has the correct scenes in place
@@ -35,7 +35,10 @@ def start_gen(WINDOW, data):
 
     #create the files
     pages = {}
-    
+
+    #create RP
+    data = start_rp_gen(data)
+
     ##THE MAIN FILES
     pages = make_load(data, pages)
     pages = make_main(data, pages)
