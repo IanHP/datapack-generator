@@ -9,7 +9,7 @@ def it_give(num, give_bool, item_data):
     
     if give_bool:
         item = insert_item(item_data, num)
-        lst.append("summon item ~ ~ ~ " +  item)
+        lst.append("give @s " +  item)
     
     else:
         item = summon_item(item_data, num)
