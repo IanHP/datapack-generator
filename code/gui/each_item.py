@@ -55,7 +55,7 @@ def gui_each_item(WINDOW, data, item_num):
     #title text
     end_text = ttk.Label(WINDOW, text="Item Generator Page",
                          font=("Helvetica","16"))
-    widget_list.append([{"widget":end_text}])
+    widget_list.append([{"widget":end_text,"columnspan":4}])
 
     #which item
     end_text = ttk.Label(WINDOW, text=f"Generating Item {item_num}")
@@ -87,6 +87,39 @@ def gui_each_item(WINDOW, data, item_num):
     gr_button = ttk.Checkbutton(WINDOW, text="Custom Texture", #creates widget
                             variable=check_var) 
     widget_list.append([{"widget":gr_button,"name":"custom_texture"}]) 
+    
+    #line
+    line = ttk.Label(
+        WINDOW,
+        anchor=tk.E,
+        text="-------------------------------------"
+    )
+    widget_list.append([{"widget":line,"columnspan":50}])   
+    
+    #name of item
+    name_label = ttk.Label(WINDOW, text=f"Item Name: ")
+    
+    name_input = ttk.Entry(WINDOW, textvariable = tk.StringVar(WINDOW))
+    name_input.delete(0, tk.END)
+    name_input.insert(0,"name")
+    widget_list.append([{"widget":name_label},
+                        {"widget":name_input,"name":"item_name"}])
+    
+    #name color
+    name = ttk.Label(WINDOW, anchor=tk.E, text="Name Color: ")
+    combo = ttk.Combobox(textvariable=tk.StringVar(WINDOW))
+    combo['values'] = ("dark_red","red","gold","yellow","dark_green","green","aqua","dark_aqua","dark_blue","blue","light_purple","dark_purple","white","gray","dark_gray","black")
+    combo.current(2)
+    widget_list.append([{"widget":name},{"widget":combo,"name":"name_color"}])
+
+    #Item Lore
+    name_label = ttk.Label(WINDOW, text=f"Item Lore: ")
+    
+    name_input = ttk.Entry(WINDOW, textvariable = tk.StringVar(WINDOW))
+    name_input.delete(0, tk.END)
+    name_input.insert(0,"lore")
+    widget_list.append([{"widget":name_label},
+                        {"widget":name_input,"name":"item_lore"}])   
     
     #arrows
     back_button = ttk.Button(
