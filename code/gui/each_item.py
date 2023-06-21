@@ -30,7 +30,21 @@ def next_page(WINDOW, widget_list, data):
     #save all of the data
     this_item = save_data(widget_list, {})
     data["item_list"].append(this_item)
-    #print(data["item_list"])
+    print(data["item_list"])
+
+    #reset this page
+    destroy(widget_list)
+
+    #setup next page
+    item_num, item_bool = determine_item(data)
+    if item_bool:
+        gui_each_item(WINDOW, data, item_num)
+    else:
+        start_gen(WINDOW, data)
+
+def back_item(WINDOW, widget_list, data):
+
+    data["item_list"].pop(-1)
 
     #reset this page
     destroy(widget_list)
@@ -114,19 +128,25 @@ def gui_each_item(WINDOW, data, item_num):
 
     #Item Lore
     name_label = ttk.Label(WINDOW, text=f"Item Lore: ")
-    
-    name_input = ttk.Entry(WINDOW, textvariable = tk.StringVar(WINDOW))
-    name_input.delete(0, tk.END)
-    name_input.insert(0,"lore")
+    name_input = tk.Text(WINDOW, height = 3, width = 50)
+    name_input.delete(1.0, tk.END)
+    name_input.insert(1.0,"lore")
     widget_list.append([{"widget":name_label},
                         {"widget":name_input,"name":"item_lore"}])   
     
     #arrows
-    back_button = ttk.Button(
-        WINDOW,
-        text="Exit",
-        command=WINDOW.destroy
-    )
+    if len(data["item_list"]) == 0:     
+        back_button = ttk.Button(
+            WINDOW,
+            text="Exit",
+            command=WINDOW.destroy
+        )
+    else:
+        back_button = ttk.Button(
+            WINDOW,
+            text="<--",
+            command=lambda: back_item(WINDOW, widget_list, data)
+        )   
     front_button = ttk.Button(
         WINDOW,
         text="-->",

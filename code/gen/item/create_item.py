@@ -9,11 +9,11 @@ def insert_item(item_data, num):
     item_name = item_data["item_name"]
     name_color = item_data["name_color"]
     item_lore = lore_splitter(item_data["item_lore"])
+    display = 'display:{Name:\'{"text":"' + item_name + '","color":"' + name_color + '","italic":true}\', Lore:[\'{"text":"' + item_lore + '","color":"gray","italic":true}\']}'
 
     if len(item_data["custom_texture"]) > 0:
         item_custom_num = item_data["custom_texture_num"]
 
-        display = 'display:{Name:\'{"text":"' + item_name + '","color":"' + name_color + '"}\', Lore:[\'{"text":"' + item_lore + '"}\']}'
         item = item_type + "{is_itm:1, itm:" + str(num) + ", CustomModelData:" + item_custom_num + ", " + display + "} 1"
     else:
         item = item_type + "{is_itm:1, itm:" + str(num) + ", " + display + "} 1"
@@ -30,11 +30,11 @@ def summon_item(item_data, num):
     item_name = item_data["item_name"]
     name_color = item_data["name_color"]
     item_lore = lore_splitter(item_data["item_lore"])
+    display = 'display:{Name:\'{"text":"' + item_name + '","color":"' + name_color + '","italic":true}\', Lore:[\'{"text":"' + item_lore + '","color":"gray","italic":true}\']}'
 
     if len(item_data["custom_texture"]) > 0:
         item_custom_num = item_data["custom_texture_num"]
 
-        display = 'display:{Name:\'{"text":"' + item_name + '","color":"' + name_color + '"}\', Lore:[\'{"text":"' + item_lore + '"}\']}'
         item = "{Item:{id:\"minecraft:" + item_type + "\",tag:{is_itm:1, itm:" + str(num) + ", CustomModelData:" + item_custom_num + ", " + display + "}}}"
     else:
         item = "{Item:{id:\"minecraft:" + item_type + "\",tag:{is_itm:1, itm:" + str(num) + ", " + display + "}}}"
@@ -44,11 +44,13 @@ def summon_item(item_data, num):
 
 def lore_splitter(lore):
     lore_num = 0 #the current length of the line being created. Once that line is greater then line length, it will be added
-    split_lore = lore.split(" ")
     final_lore = "" #the complete [entered] lore
     end_index = 0 #the first word of the line being read.
     line_length = 20 #max possible line length
     
+    lore = lore.replace("\n", "")
+    split_lore = lore.split(" ")
+
     #goes through each word
     for start_index, word in enumerate(split_lore):
         lore_num = lore_num + len(word)
