@@ -1,18 +1,11 @@
 # comm_generator
-Creates a starter datapack to be used in YT commissions
+A starter datapack generator mean to be used in YT commissions
 
 # How to Use
-Idk I havent made it yet lol
+run the run_generator.cmd file. Read the UserGuide.docx for more details.
 
-# Goals
- Create a datapack generator that allows for easier creation of commissions
- 
- Features
-4. Adding items automatically
-  - Determine item type: locked hotbar items (maybe have the GUI theory? = detect input, run code, create output)
-    - Have locked hotbar connected to states (if states are enabled)
-  - Allow for templates of each item type (empty, snowball, blackhole, ect.)
-  - Allows you to determine item type, name and lore for each one
-  - Creates give, dur, and other files necessary
-  - Auto sets up scoreboards
-5. Coming soon!
+# Possible Features
+ - Item templates: Allows auto generation of certain items that are commonly used in commission (ex: Snowball, become animal, blackhold). Will include scoreboards, and extra files necessary so it can run even if other items have this same template.
+ - Item / State Splitting: Split items / states into multiple folders instead of having all in one. Helps if there are 8+.
+ - Input Checking: Raises understandable error if data causes issue in python, will tell user if data input will cause an error in MC on last page.
+ - Item Scoreboards: Creates a scoreboard for each item (used:[item_type]), so detecting use of each item is easy.
