@@ -1,5 +1,5 @@
 # comm_generator
-A starter datapack generator mean to be used in YT commissions
+A starter datapack generator meant to be used in YT commissions
 
 # How to Use
 run the run_generator.cmd file. Read the UserGuide.docx for more details.
