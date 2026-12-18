@@ -1,4 +1,4 @@
-# comm_generator
+# datapack-generator
 A starter datapack generator meant to be used in YT commissions
 
 # How to Use
