@@ -1,8 +1,8 @@
 # datapack-generator
-A starter datapack generator meant to be used in YT commissions
+A starter datapack generator meant to be used in YT commissions. This was created for an older Minecraft version, and likely will not work anymore. However, I have it archived here to show GUI / software I worked on back then.
 
 # How to Use
-run the run_generator.cmd file. Read the UserGuide.docx for more details.
+run the run_generator.cmd file. Read the user_guide.md for more details.
 
 # Possible Features
  - Item templates: Allows auto generation of certain items that are commonly used in commission (ex: Snowball, become animal, blackhold). Will include scoreboards, and extra files necessary so it can run even if other items have this same template.
